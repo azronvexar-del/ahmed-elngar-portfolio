@@ -255,3 +255,10 @@ dialog#pm .x{position:absolute;top:10px;inset-inline-end:10px;z-index:2}
 .pm-n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a,#6c5ce7);color:#fff;font-size:.8rem;font-weight:700;margin-bottom:6px}
 @media(max-width:900px){.pm-g{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.pm-g{grid-template-columns:1fr}.pm-s{flex-direction:row;align-items:flex-start}.pm-s img{width:42%;flex:none}dialog#pm{padding:12px}}
+
+.vis.im .vz{position:absolute;bottom:12px;inset-inline-end:12px;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;font-size:.82rem;font-weight:700;backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);transition:transform .25s,background .25s}
+.has-scr .vis.im{cursor:zoom-in}
+.has-scr:hover .vis.im .vz{background:var(--pri,#0a6f8f);transform:translateY(-2px) scale(1.05)}
+.has-scr:hover{box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.has-scr .vis.im::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .25s;pointer-events:none}
+.has-scr:hover .vis.im::after{background:rgba(0,0,0,.12)}
