@@ -69,7 +69,7 @@ const CERT=[["c6","iti","m"],["c1","flutter30","m"],["c2","eg24","m"],["c3","orb
 const $=s=>document.querySelector(s),R=document.documentElement;let L=R.lang||"en",F="all",PF="all",CUR=null,SKT=0;
 const d=()=>T[L],card=(h,c="")=>`<div class="card ${c}">${h}</div>`;
 const SCR={p1:{s:[
-{im:"src/metro-t1.webp",t:{en:'Welcome',ar:'الترحيب'},d:{en:'The first screen of the app, with the Cairo Metro logo and a Get Started button.',ar:'أول شاشة في التطبيق، بلوجو مترو القاهرة وزر ابدأ.'}},
+{im:"src/metro-u1.webp",t:{en:'Welcome',ar:'الترحيب'},d:{en:'The first screen of the app, with the Cairo Metro logo and a Get Started button.',ar:'أول شاشة في التطبيق، بلوجو مترو القاهرة وزر ابدأ.'}},
 {im:"src/metro-t2.webp",t:{en:'Plan a Route',ar:'تخطيط الرحلة'},d:{en:'Pick the start and destination stations, then see the route summary: duration, ticket price, transfers and the station steps.',ar:'اختار محطة الانطلاق والوصول، وبعدها ملخص الرحلة: المدة وسعر التذكرة والتبديل وخطوات المحطات.'}},
 {im:"src/metro-t3.webp",t:{en:'Network Lines',ar:'خطوط الشبكة'},d:{en:'Tabs for Line 1, Line 2 and Line 3, listing every station of the selected line in order.',ar:'تابات للخط الأول والثاني والثالث، فيها كل محطات الخط المختار بالترتيب.'}},
 {im:"src/metro-t4.webp",t:{en:'Dark Theme',ar:'الوضع الداكن'},d:{en:'The same line list in the dark theme, easy on the eyes at night.',ar:'نفس قائمة الخطوط في الوضع الداكن، مريحة للعين بالليل.'}}]},
