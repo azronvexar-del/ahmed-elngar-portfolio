@@ -240,3 +240,18 @@ dialog#dm .x{position:absolute;top:10px;inset-inline-end:10px;z-index:2}
 html,body{max-width:100%;overflow-x:clip}
 .tabs{width:auto}
 @media(max-width:700px){.tabs{justify-content:flex-start}}
+
+/* project screens */
+.proj.has-scr{cursor:pointer}
+dialog#pm{border:1px solid var(--bd);background:var(--bg2);color:var(--tx);border-radius:18px;padding:18px;width:min(1000px,94vw);max-width:none;max-height:92vh;overflow:auto;box-shadow:var(--sh);margin:auto}
+dialog#pm::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
+dialog#pm .x{position:absolute;top:10px;inset-inline-end:10px;z-index:2}
+.pm-h{margin:0 40px 14px 4px}.pm-h h3{margin:0 0 4px;font-size:1.2rem}.pm-h small{color:var(--mu,inherit);opacity:.75}
+.pm-all{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:18px}
+.pm-g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pm-s{margin:0;display:flex;flex-direction:column;gap:10px}
+.pm-s img{display:block;width:100%;height:auto;border-radius:12px;aspect-ratio:9/16;object-fit:cover}
+.pm-s figcaption h4{margin:0 0 4px;font-size:1rem}.pm-s figcaption p{margin:0;font-size:.88rem;line-height:1.5;opacity:.85}
+.pm-n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a,#6c5ce7);color:#fff;font-size:.8rem;font-weight:700;margin-bottom:6px}
+@media(max-width:900px){.pm-g{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.pm-g{grid-template-columns:1fr}.pm-s{flex-direction:row;align-items:flex-start}.pm-s img{width:42%;flex:none}dialog#pm{padding:12px}}
