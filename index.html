@@ -712,36 +712,87 @@ html[data-theme="dark"] .intro-progress i{background:var(--grad-text)}
 html[data-theme="dark"] .intro-skip{background:var(--surface);border-color:var(--line2);color:var(--muted)}
 html[data-theme="dark"] .intro-skip:hover{color:var(--teal);border-color:var(--soft-line)}
 
-/* ===== v4: education + credentials (theme-aware via vars) ===== */
-.edu-card{display:flex;gap:22px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
-  border-radius:18px;box-shadow:var(--shadow);padding:30px 28px;transition:background-color .3s ease,border-color .3s ease}
-.edu-icon{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;
-  background:var(--grad-btn);color:#fff;box-shadow:0 12px 24px rgba(5,107,154,.25)}
-.edu-icon svg{width:30px;height:30px}
-.edu-main h3{font-size:1.35rem;font-weight:800;color:var(--ink)}
-.edu-degree{color:var(--muted);font-weight:700;margin-top:4px}
-.edu-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+/* ===== v5: college (reference division) + certificates as files side by side ===== */
+.sec-head-split{max-width:none;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.sec-head-split h2{margin:0}
+.sec-head-split .kicker{padding-bottom:10px}
+.edu-card{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:40px;align-items:stretch;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:30px 32px;transition:background-color .3s ease,border-color .3s ease}
+.edu-logo{border:1px solid var(--line);border-radius:12px;background:#ffffff;color:#102a43;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:28px 20px;text-align:center;min-height:240px}
+.edu-logo svg{width:118px;height:auto}
+.edu-logo-name{font-weight:800;letter-spacing:.14em;font-size:1.02rem;color:#102a43}
+.edu-logo-sub{font-weight:700;letter-spacing:.22em;font-size:.78rem;color:#b7791f}
+.edu-main{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+.edu-badge{display:inline-flex;align-items:center;gap:7px;background:var(--soft);border:1px solid var(--soft-line);
+  color:var(--accent-ink);font-weight:800;font-size:.85rem;border-radius:999px;padding:6px 15px;margin-bottom:16px}
+.edu-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+.edu-main h3{font-size:1.75rem;font-weight:800;color:var(--ink);line-height:1.2}
+.edu-ar-name{color:var(--teal);font-weight:800;font-size:1.13rem;margin-top:5px}
+html[data-theme="dark"] .edu-ar-name{color:#5eead4}
+.edu-degree{color:var(--ink);font-weight:700;margin-top:14px;font-size:1.02rem}
+.edu-desc{color:var(--muted);font-weight:600;margin-top:7px;max-width:34rem}
+.edu-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .edu-meta span{font-size:.84rem;font-weight:700;color:var(--muted);background:var(--chip);
   border:1px solid var(--line);border-radius:999px;padding:5px 13px}
-.edu-meta .edu-now{color:var(--accent-ink);background:var(--soft);border-color:var(--soft-line)}
-.cred-filters{display:flex;flex-wrap:wrap;gap:9px;margin:-14px 0 28px}
+.cred-filters{display:flex;flex-wrap:wrap;gap:9px;margin:-14px 0 34px}
 .cred-filter{border:1px solid var(--line2);background:var(--surface);color:var(--muted);
   border-radius:999px;padding:9px 20px;font-weight:800;font-size:.92rem;min-height:44px;box-shadow:var(--shadow)}
 .cred-filter:hover{border-color:var(--teal);color:var(--ink)}
 .cred-filter.is-active{background:var(--grad-btn);border-color:transparent;color:#fff}
-.cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.cred-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;
-  box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;gap:7px;
-  transition:background-color .3s ease,border-color .3s ease}
-.cred-card[hidden]{display:none}
-.cred-card:hover{border-color:var(--soft-line)}
-.cred-cat{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.18em;color:var(--teal);direction:ltr;unicode-bidi:isolate}
-html[data-theme="dark"] .cred-cat{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cred-card h3{font-size:1.08rem;font-weight:800;color:var(--ink);line-height:1.35}
-.cred-card p{color:var(--muted);font-size:.93rem;font-weight:600}
-.cred-date{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--faint)}
-@media(max-width:760px){.cred-grid{grid-template-columns:1fr}.edu-card{padding:24px 20px;gap:16px}.edu-icon{width:50px;height:50px}}
-@media (prefers-reduced-motion:reduce){.edu-card,.cred-card{transition:none}}
+.cred-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 18px;padding-top:6px}
+.cert-file{--pc:#056b9a;position:relative;display:flex;flex-direction:column;gap:8px;text-align:start;
+  width:100%;min-height:212px;padding:24px 22px 20px;color:var(--ink);cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--pc) 50%,var(--line2));
+  border-radius:8px 18px 18px 18px;
+  background:
+    repeating-linear-gradient(180deg,transparent 0 27px,rgba(148,197,255,.055) 27px 28px),
+    linear-gradient(155deg,color-mix(in srgb,var(--pc) 16%,var(--surface)),var(--surface) 62%);
+  box-shadow:var(--shadow);
+  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .3s ease,background-color .3s ease}
+.cert-file::before{content:attr(data-file);position:absolute;top:-26px;inset-inline-start:14px;height:26px;
+  display:flex;align-items:center;padding:0 14px;direction:ltr;unicode-bidi:isolate;
+  font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.02em;color:#ffffff;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 82%,#fff),var(--pc));
+  border-radius:11px 14px 0 0;box-shadow:0 -6px 16px rgba(16,42,67,.18)}
+.cert-file::after{content:"";position:absolute;inset:8px;border:1px dashed color-mix(in srgb,var(--pc) 34%,transparent);
+  border-radius:6px 13px 13px 13px;pointer-events:none}
+.cert-file:hover,.cert-file:focus-visible{transform:translateY(-6px) rotate(-.6deg);border-color:var(--pc);
+  box-shadow:0 22px 40px rgba(16,42,67,.16)}
+html[data-theme="dark"] .cert-file:hover,html[data-theme="dark"] .cert-file:focus-visible{box-shadow:0 22px 40px rgba(0,0,0,.5)}
+.cert-file.is-open{transform:translateY(-6px);border-color:var(--pc);
+  box-shadow:0 24px 44px rgba(16,42,67,.18),0 0 0 1px var(--pc)}
+html[data-theme="dark"] .cert-file.is-open{box-shadow:0 24px 44px rgba(0,0,0,.55),0 0 0 1px var(--pc)}
+.cert-file[hidden]{display:none}
+.cert-file.cert-in{animation:certIn .38s cubic-bezier(.22,1,.36,1)}
+@keyframes certIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.cert-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cred-cat{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.18em;color:var(--pc);direction:ltr;unicode-bidi:isolate}
+html[data-theme="dark"] .cred-cat{color:color-mix(in srgb,var(--pc) 55%,#ffffff)}
+.cert-open{font-size:.76rem;font-weight:800;color:var(--faint);display:inline-flex;align-items:center;gap:5px}
+.cert-open i{font-style:normal;transition:transform .3s ease;display:inline-block}
+.cert-file.is-open .cert-open i{transform:rotate(180deg)}
+.cert-title{display:block;font-size:1.06rem;font-weight:800;color:var(--ink);line-height:1.35}
+.cert-issuer{display:block;color:var(--muted);font-size:.92rem;font-weight:600}
+.cert-detail{display:block;overflow:hidden;max-height:0;opacity:0;color:var(--accent-ink);
+  font-size:.9rem;font-weight:700;transition:max-height .35s ease,opacity .3s ease,margin .35s ease}
+.cert-file.is-open .cert-detail{max-height:90px;opacity:1;margin-top:2px}
+.cert-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cred-date{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--faint)}
+.cert-chip{font-size:.72rem;font-weight:800;color:var(--pc);background:color-mix(in srgb,var(--pc) 12%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--pc) 42%,var(--line));border-radius:999px;padding:3px 11px}
+html[data-theme="dark"] .cert-chip{color:color-mix(in srgb,var(--pc) 50%,#ffffff)}
+@media(max-width:960px){.cred-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .edu-card{grid-template-columns:1fr;gap:24px;padding:24px 20px}
+  .edu-logo{min-height:0;padding:24px 16px}
+  .sec-head-split{align-items:flex-start;flex-direction:column;gap:6px}
+  .sec-head-split .kicker{padding-bottom:0}
+}
+@media(max-width:560px){.cred-grid{grid-template-columns:1fr;gap:38px 0}.cert-file{min-height:0}}
+@media (prefers-reduced-motion:reduce){.edu-card,.cert-file,.cert-detail{transition:none}.cert-file.cert-in{animation:none}}
 
 </style>
 </head>
@@ -1049,21 +1100,34 @@ html[data-theme="dark"] .cred-cat{background:var(--grad-text);-webkit-background
   <!-- EDUCATION -->
   <section id="education" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head sec-head-split">
         <span class="kicker" data-i18n="eduKicker">// COLLEGE</span>
-        <h2 data-i18n="eduTitle">Education</h2>
+        <h2 data-i18n="eduTitle">My College</h2>
       </div>
       <div class="edu-card">
-        <span class="edu-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 8.5 12 13l9.5-4.5L12 4Z"/><path d="M6.5 10.8V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-5.2"/><path d="M21.5 8.5V15"/></svg>
-        </span>
+        <div class="edu-logo" aria-hidden="true">
+          <svg viewBox="0 0 120 104" fill="none" role="img" aria-label="Modern Academy Maadi emblem">
+            <path d="M60 4 106 16v34c0 27-19 42-46 50C33 92 14 77 14 50V16L60 4Z" fill="#102a43"/>
+            <path d="M60 10 100 20v30c0 23-16 36-40 43C36 86 20 73 20 50V20L60 10Z" fill="none" stroke="#c9a227" stroke-width="2.4"/>
+            <path d="M38 58 52 34l8 12 6-8 16 20H38Z" fill="#c9a227"/>
+            <path d="M52 34 60 46l-4 12H44l8-24Z" fill="#e3c565"/>
+            <path d="M34 66c8-4 17-4 26 1 9-5 18-5 26-1v12c-8-4-17-4-26 1-9-5-18-5-26-1V66Z" fill="#ffffff"/>
+            <path d="M60 67v12" stroke="#102a43" stroke-width="2"/>
+            <circle cx="60" cy="24" r="3.4" fill="#5eead4"/>
+          </svg>
+          <span class="edu-logo-name" dir="ltr">MODERN ACADEMY</span>
+          <span class="edu-logo-sub">MAADI — معادي</span>
+        </div>
         <div class="edu-main">
-          <h3 data-i18n="eduName">Modern Academy Maadi</h3>
+          <span class="edu-badge" data-i18n="eduNow">Currently studying here</span>
+          <h3 dir="ltr">Modern Academy Maadi</h3>
+          <p class="edu-ar-name" lang="ar">مودرن اكاديمي بالمعادي</p>
           <p class="edu-degree" data-i18n="eduDegree">Bachelor of Business Information Systems (BIS)</p>
+          <p class="edu-desc" data-i18n="eduDesc">A private higher-education institution in Maadi, Cairo.</p>
           <div class="edu-meta">
+            <span data-i18n="eduChip1">Business Information Systems</span>
             <span data-i18n="eduPlace">Maadi, Cairo</span>
             <span data-i18n="eduClass">Class of 2027</span>
-            <span class="edu-now" data-i18n="eduNow">Currently studying · 4th year</span>
           </div>
         </div>
       </div>
@@ -1084,41 +1148,48 @@ html[data-theme="dark"] .cred-cat{background:var(--grad-text);-webkit-background
         <button class="cred-filter" type="button" data-filter="office" aria-pressed="false">Microsoft Office</button>
       </div>
       <div class="cred-grid" id="credGrid">
-        <article class="cred-card" data-cat="mobile">
-          <span class="cred-cat">MOBILE</span>
-          <h3 data-i18n="cert1T">Cross-Platform Mobile App Development with Flutter</h3>
-          <p data-i18n="cert1I">Information Technology Institute (ITI) · 102 hours</p>
-          <span class="cred-date" data-i18n="cert1D">20 Sep – 10 Oct 2026</span>
-        </article>
-        <article class="cred-card" data-cat="mobile">
-          <span class="cred-cat">MOBILE</span>
-          <h3 data-i18n="cert2T">Flutter Mobile App Development</h3>
-          <p data-i18n="cert2I">Certificate of Completion · Eng. Hady Heikal · 30 hours</p>
-          <span class="cred-date">3/9/2026</span>
-        </article>
-        <article class="cred-card" data-cat="mobile">
-          <span class="cred-cat">MOBILE</span>
-          <h3 data-i18n="cert3T">Flutter &amp; Dart Course</h3>
-          <p><span data-i18n="cert3I">Egypt Academy 24 (EG-24)</span> · <span dir="ltr">Verification No. 398C397DCAA1</span></p>
-          <span class="cred-date" data-i18n="cert3D">4 Sep 2026</span>
-        </article>
-        <article class="cred-card" data-cat="mobile">
-          <span class="cred-cat">MOBILE</span>
-          <h3 data-i18n="cert4T">Cross-Platform Mobile App Developer</h3>
-          <p data-i18n="cert4I">OrbScope Academy · Certificate of Appreciation</p>
-        </article>
-        <article class="cred-card" data-cat="office">
-          <span class="cred-cat">MICROSOFT OFFICE</span>
-          <h3 dir="ltr">Excel 2019 &amp; Access 2019</h3>
-          <p data-i18n="cert5I">Microsoft Egypt · Ministry of Youth &amp; Sports</p>
-          <span class="cred-date" data-i18n="cert5D">2 – 6 Feb 2025</span>
-        </article>
-        <article class="cred-card" data-cat="office">
-          <span class="cred-cat">MICROSOFT OFFICE</span>
-          <h3 dir="ltr">Word, PowerPoint, Windows 10, Outlook 2019 &amp; Internet</h3>
-          <p data-i18n="cert6I">Microsoft Egypt · Ministry of Youth &amp; Sports</p>
-          <span class="cred-date" data-i18n="cert6D">26 – 30 Jan 2025</span>
-        </article>
+        <button class="cert-file" type="button" data-cat="mobile" data-file="iti-flutter.cert" style="--pc:#056b9a" aria-expanded="false">
+          <span class="cert-top"><span class="cred-cat">MOBILE</span><span class="cert-open"><span data-i18n="certOpen">Open file</span><i aria-hidden="true">▾</i></span></span>
+          <span class="cert-title" data-i18n="cert1T">Cross-Platform Mobile App Development with Flutter</span>
+          <span class="cert-issuer" data-i18n="cert1I">Information Technology Institute (ITI) · 102 hours</span>
+          <span class="cert-detail" data-i18n="cert1X">102 hours of cross-platform Flutter training at ITI.</span>
+          <span class="cert-foot"><span class="cred-date" data-i18n="cert1D">20 Sep – 10 Oct 2026</span><span class="cert-chip" data-i18n="certCatMobile">Mobile</span></span>
+        </button>
+        <button class="cert-file" type="button" data-cat="mobile" data-file="hady-heikal.cert" style="--pc:#0f766e" aria-expanded="false">
+          <span class="cert-top"><span class="cred-cat">MOBILE</span><span class="cert-open"><span data-i18n="certOpen">Open file</span><i aria-hidden="true">▾</i></span></span>
+          <span class="cert-title" data-i18n="cert2T">Flutter Mobile App Development</span>
+          <span class="cert-issuer" data-i18n="cert2I">Certificate of Completion · Eng. Hady Heikal · 30 hours</span>
+          <span class="cert-detail" data-i18n="cert2X">Certificate of Completion · 30 hours with Eng. Hady Heikal.</span>
+          <span class="cert-foot"><span class="cred-date">3/9/2026</span><span class="cert-chip" data-i18n="certCatMobile">Mobile</span></span>
+        </button>
+        <button class="cert-file" type="button" data-cat="mobile" data-file="eg24-flutter.cert" style="--pc:#0e7490" aria-expanded="false">
+          <span class="cert-top"><span class="cred-cat">MOBILE</span><span class="cert-open"><span data-i18n="certOpen">Open file</span><i aria-hidden="true">▾</i></span></span>
+          <span class="cert-title" data-i18n="cert3T">Flutter &amp; Dart Course</span>
+          <span class="cert-issuer"><span data-i18n="cert3I">Egypt Academy 24 (EG-24)</span> · <span dir="ltr">Verification No. 398C397DCAA1</span></span>
+          <span class="cert-detail" data-i18n="cert3X">Verification No. 398C397DCAA1 · Egypt Academy 24 (EG-24).</span>
+          <span class="cert-foot"><span class="cred-date" data-i18n="cert3D">4 Sep 2026</span><span class="cert-chip" data-i18n="certCatMobile">Mobile</span></span>
+        </button>
+        <button class="cert-file" type="button" data-cat="mobile" data-file="orbscope.cert" style="--pc:#155e75" aria-expanded="false">
+          <span class="cert-top"><span class="cred-cat">MOBILE</span><span class="cert-open"><span data-i18n="certOpen">Open file</span><i aria-hidden="true">▾</i></span></span>
+          <span class="cert-title" data-i18n="cert4T">Cross-Platform Mobile App Developer</span>
+          <span class="cert-issuer" data-i18n="cert4I">OrbScope Academy · Certificate of Appreciation</span>
+          <span class="cert-detail" data-i18n="cert4X">Certificate of Appreciation from OrbScope Academy.</span>
+          <span class="cert-foot"><span class="cred-date" data-i18n="cert4D">Certificate of Appreciation</span><span class="cert-chip" data-i18n="certCatMobile">Mobile</span></span>
+        </button>
+        <button class="cert-file" type="button" data-cat="office" data-file="excel-access.cert" style="--pc:#b45309" aria-expanded="false">
+          <span class="cert-top"><span class="cred-cat">MICROSOFT OFFICE</span><span class="cert-open"><span data-i18n="certOpen">Open file</span><i aria-hidden="true">▾</i></span></span>
+          <span class="cert-title" dir="ltr">Excel 2019 &amp; Access 2019</span>
+          <span class="cert-issuer" data-i18n="cert5I">Microsoft Egypt · Ministry of Youth &amp; Sports</span>
+          <span class="cert-detail" data-i18n="cert5X">Excel 2019 &amp; Access 2019 · Microsoft Egypt.</span>
+          <span class="cert-foot"><span class="cred-date" data-i18n="cert5D">2 – 6 Feb 2025</span><span class="cert-chip">Microsoft Office</span></span>
+        </button>
+        <button class="cert-file" type="button" data-cat="office" data-file="office-2019.cert" style="--pc:#92400e" aria-expanded="false">
+          <span class="cert-top"><span class="cred-cat">MICROSOFT OFFICE</span><span class="cert-open"><span data-i18n="certOpen">Open file</span><i aria-hidden="true">▾</i></span></span>
+          <span class="cert-title" dir="ltr">Word, PowerPoint, Windows 10, Outlook 2019 &amp; Internet</span>
+          <span class="cert-issuer" data-i18n="cert6I">Microsoft Egypt · Ministry of Youth &amp; Sports</span>
+          <span class="cert-detail" data-i18n="cert6X">Word, PowerPoint, Windows 10, Outlook 2019 &amp; Internet · Microsoft Egypt.</span>
+          <span class="cert-foot"><span class="cred-date" data-i18n="cert6D">26 – 30 Jan 2025</span><span class="cert-chip">Microsoft Office</span></span>
+        </button>
       </div>
     </div>
   </section>
@@ -1211,11 +1282,12 @@ en:{
   train3B:"Class of 2027. The systems side of software: how apps fit into real business processes.",
   trainStudy:"4th year",
   navEdu:"Education",
-  eduKicker:"// COLLEGE", eduTitle:"Education", eduName:"Modern Academy Maadi",
+  eduKicker:"// COLLEGE", eduTitle:"My College", eduName:"Modern Academy Maadi", eduDesc:"A private higher-education institution in Maadi, Cairo.", eduChip1:"Business Information Systems",
   eduDegree:"Bachelor of Business Information Systems (BIS)", eduPlace:"Maadi, Cairo",
-  eduClass:"Class of 2027", eduNow:"Currently studying · 4th year",
+  eduClass:"Class of 2027", eduNow:"Currently studying here",
   credKicker:"// CREDENTIALS", credTitle:"Certificates", credSub:"Verified credentials only.",
-  credAll:"All", credMobile:"Mobile",
+  credAll:"All", credMobile:"Mobile", certOpen:"Open file", certCatMobile:"Mobile", cert4D:"Certificate of Appreciation",
+  cert1X:"102 hours of cross-platform Flutter training at ITI.", cert2X:"Certificate of Completion · 30 hours with Eng. Hady Heikal.", cert3X:"Verification No. 398C397DCAA1 · Egypt Academy 24 (EG-24).", cert4X:"Certificate of Appreciation from OrbScope Academy.", cert5X:"Excel 2019 & Access 2019 · Microsoft Egypt.", cert6X:"Word, PowerPoint, Windows 10, Outlook 2019 & Internet · Microsoft Egypt.",
   cert1T:"Cross-Platform Mobile App Development with Flutter",
   cert1I:"Information Technology Institute (ITI) · 102 hours", cert1D:"20 Sep – 10 Oct 2026",
   cert2T:"Flutter Mobile App Development",
@@ -1273,11 +1345,12 @@ ar:{
   train3B:"دفعة ٢٠٢٧. الجانب النظامي للبرمجيات: إزاي التطبيقات بتخدم عمليات شغل حقيقية.",
   trainStudy:"سنة رابعة",
   navEdu:"التعليم",
-  eduKicker:"// COLLEGE", eduTitle:"التعليم", eduName:"مودرن اكاديمي بالمعادي",
+  eduKicker:"// COLLEGE", eduTitle:"كليتي", eduName:"Modern Academy Maadi", eduDesc:"مؤسسة تعليم عالٍ خاصة في المعادي بالقاهرة.", eduChip1:"نظم معلومات الأعمال",
   eduDegree:"بكالوريوس نظم معلومات الأعمال (BIS)", eduPlace:"المعادي، القاهرة",
-  eduClass:"خريج 2027", eduNow:"أدرس بها حاليًا · سنة رابعة",
+  eduClass:"خريج 2027", eduNow:"أدرس بها حاليًا",
   credKicker:"// CREDENTIALS", credTitle:"الشهادات", credSub:"شهادات موثقة فقط.",
-  credAll:"الكل", credMobile:"موبايل",
+  credAll:"الكل", credMobile:"موبايل", certOpen:"افتح الفايل", certCatMobile:"موبايل", cert4D:"شهادة تقدير",
+  cert1X:"102 ساعة تدريب Flutter متعدد المنصات في ITI.", cert2X:"شهادة إتمام · 30 ساعة مع م. هادي هيكل.", cert3X:"رقم التحقق 398C397DCAA1 · Egypt Academy 24 (EG-24).", cert4X:"شهادة تقدير من OrbScope Academy.", cert5X:"Excel 2019 وAccess 2019 · Microsoft Egypt.", cert6X:"Word وPowerPoint وWindows 10 وOutlook 2019 والإنترنت · Microsoft Egypt.",
   cert1T:"تطوير تطبيقات الموبايل متعددة المنصات بـ Flutter",
   cert1I:"معهد تكنولوجيا المعلومات (ITI) · 102 ساعة", cert1D:"20 سبتمبر – 10 أكتوبر 2026",
   cert2T:"تطوير تطبيقات الموبايل بـ Flutter",
@@ -1589,9 +1662,23 @@ Array.prototype.forEach.call(document.querySelectorAll(".cred-filter"), function
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    Array.prototype.forEach.call(document.querySelectorAll(".cred-card"), function(card){
-      card.hidden = !(f === "all" || card.getAttribute("data-cat") === f);
+    Array.prototype.forEach.call(document.querySelectorAll(".cert-file"), function(card){
+      var show = (f === "all" || card.getAttribute("data-cat") === f);
+      card.hidden = !show;
+      if (show){
+        card.classList.remove("cert-in");
+        void card.offsetWidth;
+        card.classList.add("cert-in");
+      }
     });
+  });
+});
+
+/* ---------------- certificate files: click to open ---------------- */
+Array.prototype.forEach.call(document.querySelectorAll(".cert-file"), function(file){
+  file.addEventListener("click", function(){
+    var open = file.classList.toggle("is-open");
+    file.setAttribute("aria-expanded", open ? "true" : "false");
   });
 });
 
