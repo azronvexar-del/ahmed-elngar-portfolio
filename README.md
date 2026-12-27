@@ -2,7 +2,7 @@
 
 Personal portfolio of **Ahmed M Elngar** (أحمد النجار), Junior Flutter Developer.
 Dark mode by default with a light-mode toggle, full English/Arabic (RTL) support
-via the globe EN·AR pill, and three apps — StyliQ, Metro App and FitLife — shown
+via the globe EN·AR pill, and three apps — StyliQ, MASAR and FitLife — shown
 through their real screens.
 
 **Live:** https://ahmed-elngar-portfolio-three.vercel.app/
@@ -36,7 +36,7 @@ through their real screens.
         ├── university.webp     Modern Academy Maadi (College section)
         ├── cert-*.webp         The 6 certificates (Credentials section)
         ├── styliq-1..4.webp    StyliQ real app screens
-        ├── metro-1..4.webp     Metro App real app screens
+        ├── metro-1..4.webp     MASAR real app screens
         └── fit-1..4.webp       FitLife real app screens
 ```
 

@@ -2,7 +2,7 @@
    Ahmed M Elngar — portfolio script
    Layout of this file:
      1. DATA (top) — the I18N dictionary (EN/AR strings), then the
-        PROJECTS array (StyliQ / Metro App / FitLife, each with its
+        PROJECTS array (StyliQ / MASAR / FitLife, each with its
         4 real app screens). Edit content there.
         Certificates are markup in index.html (.cert-file elements
         in the Credentials section); the lightbox below reads their
@@ -184,14 +184,14 @@ var PROJECTS = [
   ]
 },
 {
-  id:"metro", name:"Metro App", color:"#d64545",
+  id:"metro", name:"MASAR", color:"#0b3d91",
   tag:{en:"Cairo Metro Trip Planner", ar:"مخطط رحلات مترو القاهرة"},
-  desc:{en:"Plan a Cairo Metro trip in seconds: pick your stations, see the route, the ticket price and how long the ride takes — or let GPS find your nearest station.",
-        ar:"خطط رحلة مترو القاهرة في ثواني: اختار المحطات، وشوف الطريق وسعر التذكرة ومدة الرحلة — أو خلي الـGPS يلاقيلك أقرب محطة."},
-  stack:["Flutter","Dart","GPS nearest station","Line network data"],
+  desc:{en:"Plan any Cairo Metro trip across all 83 stations: route with boarding direction, ticket price by stops, Arabic/English, dark/light, instructions & fines — or let GPS find your nearest station.",
+        ar:"خطط أي رحلة مترو في القاهرة عبر 83 محطة: الطريق واتجاه الركوب، سعر التذكرة حسب الوقفات، عربي/إنجليزي، دارك/لايت، والتعليمات والغرامات — أو خلي الـGPS يلاقيلك أقرب محطة."},
+  stack:["Flutter","Dart","GetX","GPS nearest station","Arabic / English","Dark / Light"],
   role:{en:"<strong>My role:</strong> built the full app — station data, route logic and interface.",
         ar:"<strong>دوري:</strong> بنيت التطبيق كامل — بيانات المحطات، منطق الطريق، والواجهة."},
-  github:"https://github.com/ahmedelngar2005-alt/updated_metro_app",
+  github:"https://github.com/azronvexar-del/masar",
   steps:[
     { img:"assets/images/metro-1.webp",
       cap:{en:"Screen 1 · Home", ar:"الشاشة ١ · الرئيسية"},
