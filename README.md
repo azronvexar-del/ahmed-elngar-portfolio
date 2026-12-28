@@ -34,7 +34,7 @@ through their real screens.
         ├── logo.png            AE logo (favicon, nav, intro, hero badge, footer)
         ├── hero-cutout.webp    Hero portrait cutout (half-body, suit)
         ├── university.webp     Modern Academy Maadi (College section)
-        ├── cert-*.webp         The 6 certificates (Credentials section)
+        ├── cert-*.webp         The 4 certificates (Credentials section)
         ├── styliq-1..4.webp    StyliQ real app screens
         ├── metro-1..4.webp     MASAR real app screens
         └── fit-1..4.webp       FitLife real app screens

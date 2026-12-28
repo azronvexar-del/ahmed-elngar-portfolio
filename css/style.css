@@ -728,7 +728,7 @@ html[data-theme="dark"] .edu-ar-name{color:#5eead4}
   border-radius:999px;padding:9px 20px;font-weight:800;font-size:.92rem;min-height:44px;box-shadow:var(--shadow)}
 .cred-filter:hover{border-color:var(--teal);color:var(--ink)}
 .cred-filter.is-active{background:var(--grad-btn);border-color:transparent;color:#fff}
-.cred-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 18px;padding-top:6px}
+.cred-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 18px;padding-top:6px}
 .cert-file{--pc:#056b9a;position:relative;display:flex;flex-direction:column;gap:8px;text-align:start;
   width:100%;min-height:212px;padding:24px 22px 20px;color:var(--ink);cursor:pointer;
   border:1px solid color-mix(in srgb,var(--pc) 50%,var(--line2));
