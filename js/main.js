@@ -322,6 +322,7 @@ function renderJourney(){
   var p = PROJECTS[curProj];
   var step = p.steps[curStep];
   $("journey").style.setProperty("--pc", p.color);
+  $("journey").setAttribute("data-proj", p.id);
   renderTabs();
   $("projName").textContent = p.name;
   $("projTag").textContent = p.tag[lang];
