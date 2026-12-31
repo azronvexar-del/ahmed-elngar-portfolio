@@ -979,13 +979,13 @@ html[data-theme="light"] .hero-cutout{filter:drop-shadow(0 20px 30px rgba(16,42,
 
 
 /* ===== per-app themed background behind the outside mockup ===== */
-.file-card[data-file="styliq.app"] .file-thumb{background:linear-gradient(160deg,rgba(59,29,94,.55),rgba(21,10,46,.8)),url("../assets/images/bg-styliq.webp") center/cover}
-.file-card[data-file="metro.app"] .file-thumb{background:linear-gradient(160deg,rgba(11,61,145,.55),rgba(6,26,61,.8)),url("../assets/images/bg-metro.webp") center/cover}
-.file-card[data-file="fitlife.app"] .file-thumb{background:linear-gradient(160deg,rgba(15,118,110,.55),rgba(5,46,43,.8)),url("../assets/images/bg-fitlife.webp") center/cover}
+.file-card[data-file="styliq.app"] .file-thumb{background:linear-gradient(160deg,rgba(59,29,94,.55),rgba(21,10,46,.8)),url("../assets/images/pattern-styliq.webp") center/cover}
+.file-card[data-file="metro.app"] .file-thumb{background:linear-gradient(160deg,rgba(11,61,145,.55),rgba(6,26,61,.8)),url("../assets/images/pattern-metro.webp") center/cover}
+.file-card[data-file="fitlife.app"] .file-thumb{background:linear-gradient(160deg,rgba(15,118,110,.55),rgba(5,46,43,.8)),url("../assets/images/pattern-fitlife.webp") center/cover}
 .journey-stage{border-radius:24px;background-size:cover;background-position:center}
-#journey[data-proj="styliq"] .journey-stage{background-image:linear-gradient(160deg,rgba(59,29,94,.66),rgba(21,10,46,.86)),url("../assets/images/bg-styliq.webp")}
-#journey[data-proj="metro"] .journey-stage{background-image:linear-gradient(160deg,rgba(11,61,145,.66),rgba(6,26,61,.86)),url("../assets/images/bg-metro.webp")}
-#journey[data-proj="fitlife"] .journey-stage{background-image:linear-gradient(160deg,rgba(15,118,110,.66),rgba(5,46,43,.86)),url("../assets/images/bg-fitlife.webp")}
+#journey[data-proj="styliq"] .journey-stage{background-image:linear-gradient(160deg,rgba(59,29,94,.66),rgba(21,10,46,.86)),url("../assets/images/pattern-styliq.webp")}
+#journey[data-proj="metro"] .journey-stage{background-image:linear-gradient(160deg,rgba(11,61,145,.66),rgba(6,26,61,.86)),url("../assets/images/pattern-metro.webp")}
+#journey[data-proj="fitlife"] .journey-stage{background-image:linear-gradient(160deg,rgba(15,118,110,.66),rgba(5,46,43,.86)),url("../assets/images/pattern-fitlife.webp")}
 
 /* ===== clear borders around project cards ===== */
 .file-card{border-width:1.5px;border-color:color-mix(in srgb,var(--pc) 75%,var(--line2))}
