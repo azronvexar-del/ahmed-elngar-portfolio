@@ -977,22 +977,3 @@ html[data-theme="light"] .hero-cutout{filter:drop-shadow(0 20px 30px rgba(16,42,
 .hp-chip-flutter{top:15%}
 @media(max-width:940px){.hero-photo{width:min(400px,94%)}}
 
-/* ===== projects: three side by side, per-app background behind mockup ===== */
-.proj-files{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;height:auto;max-width:none;margin:26px 0 52px}
-.file-card{position:relative;top:auto;inset-inline-start:auto!important;width:auto;min-height:0;flex-direction:column;gap:0;padding:0;overflow:hidden;border-radius:24px;opacity:1;--ty:0px;--rot:0deg;--sc:1}
-.file-card::before,.file-card::after{display:none}
-.file-card:hover,.file-card:focus-visible{--ty:-6px}
-.file-card[aria-selected="true"]{--ty:-6px;--sc:1}
-.file-thumb{order:-1;position:relative;width:100%;height:262px;display:flex;align-items:flex-start;justify-content:center;border:0;border-radius:0;box-shadow:none;overflow:hidden}
-.file-thumb::before{content:"";position:absolute;left:50%;top:56%;width:230px;height:230px;transform:translate(-50%,-50%);border-radius:46% 54% 58% 42%/52% 44% 56% 48%;filter:blur(2px)}
-.file-thumb img{position:relative;z-index:1;width:132px;height:248px;aspect-ratio:auto;object-fit:cover;object-position:top;margin-top:24px;border-radius:24px;border:2px solid rgba(255,255,255,.35);box-shadow:0 24px 44px rgba(0,0,0,.5);transform:rotate(-3deg);transition:transform .35s ease}
-.file-card:hover .file-thumb img{transform:rotate(0deg) translateY(-6px) scale(1.03)}
-.file-card[data-file="styliq.app"] .file-thumb{background:radial-gradient(320px 240px at 50% 112%,rgba(183,121,31,.85),transparent 68%),linear-gradient(160deg,#3b1d5e,#150a2e)}
-.file-card[data-file="styliq.app"] .file-thumb::before{background:rgba(212,175,55,.32)}
-.file-card[data-file="metro.app"] .file-thumb{background:radial-gradient(320px 240px at 50% 112%,rgba(214,69,69,.75),transparent 68%),linear-gradient(160deg,#0b3d91,#061a3d)}
-.file-card[data-file="metro.app"] .file-thumb::before{background:rgba(56,150,255,.32)}
-.file-card[data-file="fitlife.app"] .file-thumb{background:radial-gradient(320px 240px at 50% 112%,rgba(91,154,30,.8),transparent 68%),linear-gradient(160deg,#0f766e,#052e2b)}
-.file-card[data-file="fitlife.app"] .file-thumb::before{background:rgba(45,212,191,.3)}
-.file-main{padding:20px 22px 22px}
-@media(max-width:900px){.proj-files{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.proj-files{grid-template-columns:1fr}.file-thumb{height:262px}}
